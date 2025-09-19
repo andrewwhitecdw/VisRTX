@@ -453,18 +453,9 @@ void Viewport::setupRenderPipeline()
       m_pipeline.emplace_back<tsd::rendering::VisualizeDepthPass>();
   m_visualizeDepthPass->setEnabled(false);
   m_outlinePass = m_pipeline.emplace_back<tsd::rendering::OutlineRenderPass>();
-  
-  // Add SSAO pass if enabled
-  if (m_enableSSAO) {
-    m_ssaoPass = m_pipeline.emplace_back<tsd::rendering::SSAOPass>();
-    m_ssaoPass->setRadius(m_ssaoRadius);
-    m_ssaoPass->setBias(m_ssaoBias);
-    m_ssaoPass->setIntensity(m_ssaoIntensity);
-    m_ssaoPass->setSampleCount(m_ssaoSamples);
-  } else {
-    m_ssaoPass = nullptr;
-  }
-  
+  m_ssaoPass = m_pipeline.emplace_back<tsd::rendering::SSAOPass>();
+  m_ssaoPass->setEnabled(m_enableSSAO);
+
   m_axesPass = m_pipeline.emplace_back<tsd::rendering::AnariAxesRenderPass>(
       m_device, m_extensions);
   m_axesPass->setEnabled(m_showAxes);
@@ -606,6 +597,14 @@ void Viewport::updateCamera(bool force)
     echoCameraConfig();
 
   m_axesPass->setView(m_arcball->dir(), m_arcball->up());
+
+  m_ssaoPass->setCameraParameters(m_arcball->eye(),
+      m_arcball->dir(),
+      m_arcball->up(),
+      m_fov,
+      m_viewportSize.x / float(m_viewportSize.y),
+      0.1f,
+      10000.f);
 }
 
 void Viewport::updateImage()
@@ -902,34 +901,21 @@ void Viewport::ui_menubar()
         ImGui::Text("Postprocessing:");
         ImGui::Indent(INDENT_AMOUNT);
 
-        bool ssaoChanged = false;
         if (ImGui::Checkbox("Enable SSAO", &m_enableSSAO))
-          ssaoChanged = true;
+          m_ssaoPass->setEnabled(m_enableSSAO);
 
-        if (m_enableSSAO) {
-          ImGui::Indent(INDENT_AMOUNT);
-          if (ImGui::SliderFloat("Radius", &m_ssaoRadius, 0.1f, 2.0f)) {
-            if (m_ssaoPass)
-              m_ssaoPass->setRadius(m_ssaoRadius);
-          }
-          if (ImGui::SliderFloat("Bias", &m_ssaoBias, 0.0f, 0.1f)) {
-            if (m_ssaoPass)
-              m_ssaoPass->setBias(m_ssaoBias);
-          }
-          if (ImGui::SliderFloat("Intensity", &m_ssaoIntensity, 0.0f, 3.0f)) {
-            if (m_ssaoPass)
-              m_ssaoPass->setIntensity(m_ssaoIntensity);
-          }
-          if (ImGui::SliderInt("Samples", &m_ssaoSamples, 8, 128)) {
-            if (m_ssaoPass)
-              m_ssaoPass->setSampleCount(m_ssaoSamples);
-          }
-          ImGui::Unindent(INDENT_AMOUNT);
-        }
-
-        if (ssaoChanged) {
-          setupRenderPipeline();
-        }
+        ImGui::BeginDisabled(!m_enableSSAO);
+        ImGui::Indent(INDENT_AMOUNT);
+        if (ImGui::SliderFloat("Radius", &m_ssaoRadius, 0.1f, 2.0f))
+          m_ssaoPass->setRadius(m_ssaoRadius);
+        if (ImGui::SliderFloat("Bias", &m_ssaoBias, 0.0f, 0.1f))
+          m_ssaoPass->setBias(m_ssaoBias);
+        if (ImGui::SliderFloat("Intensity", &m_ssaoIntensity, 0.0f, 3.0f))
+          m_ssaoPass->setIntensity(m_ssaoIntensity);
+        if (ImGui::SliderInt("Samples", &m_ssaoSamples, 8, 128))
+          m_ssaoPass->setSampleCount(m_ssaoSamples);
+        ImGui::Unindent(INDENT_AMOUNT);
+        ImGui::EndDisabled();
 
         ImGui::Unindent(INDENT_AMOUNT);
       }

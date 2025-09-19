@@ -13,7 +13,6 @@
 #include <tsd/ui/imgui/windows/Window.h>
 // tsd_rendering
 #include <tsd/rendering/pipeline/RenderPipeline.h>
-#include <tsd/rendering/pipeline/passes/SSAOPass.h>
 #include <tsd/rendering/index/RenderIndexAllLayers.hpp>
 #include <tsd/rendering/view/Manipulator.hpp>
 // std
