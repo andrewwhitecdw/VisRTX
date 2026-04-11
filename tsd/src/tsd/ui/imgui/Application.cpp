@@ -417,10 +417,20 @@ void Application::uiMainMenuBar_File()
 
     ImGui::Separator();
 
-    if (ImGui::MenuItem("Export as USD...")) {
-      io::export_SceneToUSD(m_ctx.tsd.scene,
-          "scene.usda",
-          m_ctx.view.pathSettings.framesPerSecond);
+    if (ImGui::BeginMenu("Export as USD...")) {
+      if (ImGui::MenuItem("Scene")) {
+        io::export_SceneToUSD(m_ctx.tsd.scene,
+            "scene.usda",
+            m_ctx.view.pathSettings.framesPerSecond);
+      }
+
+      if (ImGui::MenuItem("Animations")) {
+        core::DataTree tree;
+        io::animationManagerToNode(m_ctx.tsd.animationMgr, tree.root());
+        io::dataTreeToUSD(tree, "animations.usda");
+      }
+
+      ImGui::EndMenu();
     }
 
     ImGui::Separator();
