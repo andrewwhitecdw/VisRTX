@@ -69,6 +69,7 @@ void save_Scene(Scene &scene, core::DataNode &root, bool forceProxyArrays, tsd::
 void load_Scene(Scene &scene, const char *filename, tsd::animation::AnimationManager *animMgr = nullptr);
 void load_Scene(Scene &scene, core::DataNode &root, tsd::animation::AnimationManager *animMgr = nullptr);
 
+void dataTreeToUSD(const core::DataTree &tree, const char *filename);
 void export_SceneToUSD(
     Scene &scene, const char *filename, int framesPerSecond = 30, tsd::animation::AnimationManager *animMgr = nullptr);
 void export_StructuredVolumeToNanoVDB(

@@ -24,6 +24,18 @@ project_add_executable(
 )
 project_link_libraries(PRIVATE tsd_algorithms tsd_scene tsd_ext_catch2)
 
+if (TSD_USE_USD)
+  target_sources(${PROJECT_NAME} PRIVATE test_DataTreeToUSD.cpp)
+  target_link_libraries(${PROJECT_NAME} PRIVATE tsd_io ${PXR_LIBRARIES})
+  target_compile_definitions(${PROJECT_NAME} PRIVATE
+    TSD_USE_USD=1
+    $<TARGET_PROPERTY:tsd_io,COMPILE_DEFINITIONS>
+  )
+  target_include_directories(${PROJECT_NAME} SYSTEM PRIVATE
+    $<TARGET_PROPERTY:tsd_io,INCLUDE_DIRECTORIES>
+  )
+endif()
+
 add_test(NAME tsd::Algorithms    COMMAND ${PROJECT_NAME} "[Algorithms]"   )
 add_test(NAME tsd::AnyArray      COMMAND ${PROJECT_NAME} "[AnyArray]"     )
 add_test(NAME tsd::Array         COMMAND ${PROJECT_NAME} "[Array]"        )
