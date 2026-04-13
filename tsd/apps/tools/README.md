@@ -9,6 +9,7 @@ headless rendering, and scripting.
 | --- | --- | --- |
 | `obj2header` | Convert a Wavefront OBJ mesh into a generated C/C++ header with packed vertex arrays. | `./obj2header <file.obj> <outfile.h>` |
 | `tsdPrint` | Load a serialized `.tsd` file and print its `DataTree` contents. | `./tsdPrint <file.tsd>` |
+| `tsdDataTreeToUSD` | Convert any serialized `tsd::core::DataTree` file to USD using `tsd::io::dataTreeToUSD`. | `./tsdDataTreeToUSD [options] <input.tsd> [output.usd|output.usda]` |
 | `tsdRender` | Offline render from a saved `.tsd` state file (including render settings and camera/animation data). | `./tsdRender <state_file.tsd>` |
 | `tsdOffline` | Headless renderer with direct CLI control over imports, camera, lights, renderer, and output. | `./tsdOffline [options]` |
 | `tsdVolumeToNanoVDB` | Convert supported structured volume files to NanoVDB (`.vdb`) with optional quantization settings. | `./tsdVolumeToNanoVDB [options] <input_volume> <output.vdb>` |
@@ -38,6 +39,33 @@ Usage:
 
 ```bash
 ./tsdPrint scene.tsd
+```
+
+## `tsdDataTreeToUSD`
+
+Loads any serialized `tsd::core::DataTree` from disk and exports it to USD
+using `tsd::io::dataTreeToUSD()`.
+
+Usage:
+
+```bash
+./tsdDataTreeToUSD [options] input.tsd [output.usd|output.usda]
+```
+
+Options:
+
+- `-o, --output <file>` explicitly choose the output USD path
+- `-h, --help` show usage
+
+If no output path is provided, the tool writes a `.usda` file next to the input
+using the same filename stem.
+
+Examples:
+
+```bash
+./tsdDataTreeToUSD state.tsd
+./tsdDataTreeToUSD state.tsd state.usd
+./tsdDataTreeToUSD state.tsd --output exported.usda
 ```
 
 ## `tsdRender`
