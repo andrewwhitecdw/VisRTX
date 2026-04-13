@@ -10,6 +10,7 @@ headless rendering, and scripting.
 | `obj2header` | Convert a Wavefront OBJ mesh into a generated C/C++ header with packed vertex arrays. | `./obj2header <file.obj> <outfile.h>` |
 | `tsdPrint` | Load a serialized `.tsd` file and print its `DataTree` contents. | `./tsdPrint <file.tsd>` |
 | `tsdDataTreeToUSD` | Convert any serialized `tsd::core::DataTree` file to USD using `tsd::io::dataTreeToUSD`. | `./tsdDataTreeToUSD [options] <input.tsd> [output.usd|output.usda]` |
+| `tsdUSDToDataTree` | Convert a USD stage into a serialized `tsd::core::DataTree` using `tsd::io::usdToDataTree`. | `./tsdUSDToDataTree [options] <input.usd|input.usda|input.usdc> [output.tsd]` |
 | `tsdRender` | Offline render from a saved `.tsd` state file (including render settings and camera/animation data). | `./tsdRender <state_file.tsd>` |
 | `tsdOffline` | Headless renderer with direct CLI control over imports, camera, lights, renderer, and output. | `./tsdOffline [options]` |
 | `tsdVolumeToNanoVDB` | Convert supported structured volume files to NanoVDB (`.vdb`) with optional quantization settings. | `./tsdVolumeToNanoVDB [options] <input_volume> <output.vdb>` |
@@ -66,6 +67,34 @@ Examples:
 ./tsdDataTreeToUSD state.tsd
 ./tsdDataTreeToUSD state.tsd state.usd
 ./tsdDataTreeToUSD state.tsd --output exported.usda
+```
+
+## `tsdUSDToDataTree`
+
+Loads a USD stage from disk and converts its authored prim hierarchy and
+supported attribute values into a serialized `tsd::core::DataTree` using
+`tsd::io::usdToDataTree()`.
+
+Usage:
+
+```bash
+./tsdUSDToDataTree [options] input.usd [output.tsd]
+```
+
+Options:
+
+- `-o, --output <file>` explicitly choose the output `.tsd` path
+- `-h, --help` show usage
+
+If no output path is provided, the tool writes a `.tsd` file next to the input
+using the same filename stem.
+
+Examples:
+
+```bash
+./tsdUSDToDataTree scene.usda
+./tsdUSDToDataTree scene.usdc scene.tsd
+./tsdUSDToDataTree stage.usd --output exported.tsd
 ```
 
 ## `tsdRender`

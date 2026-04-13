@@ -13,6 +13,10 @@ project(tsdDataTreeToUSD)
 project_add_executable(tsdDataTreeToUSD.cpp)
 project_link_libraries(tsd_core tsd_io)
 
+project(tsdUSDToDataTree)
+project_add_executable(tsdUSDToDataTree.cpp)
+project_link_libraries(tsd_core tsd_io)
+
 project(tsdRender)
 project_add_executable(tsdRender.cpp)
 project_link_libraries(

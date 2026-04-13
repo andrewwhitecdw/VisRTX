@@ -26,6 +26,7 @@ project_link_libraries(PRIVATE tsd_algorithms tsd_scene tsd_ext_catch2)
 
 if (TSD_USE_USD)
   target_sources(${PROJECT_NAME} PRIVATE test_DataTreeToUSD.cpp)
+  target_sources(${PROJECT_NAME} PRIVATE test_USDToDataTree.cpp)
   target_link_libraries(${PROJECT_NAME} PRIVATE tsd_io ${PXR_LIBRARIES})
   target_compile_definitions(${PROJECT_NAME} PRIVATE
     TSD_USE_USD=1
