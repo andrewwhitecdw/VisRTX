@@ -902,7 +902,7 @@ void Viewport::ui_menubar_Device()
 {
   if (ImGui::BeginMenu("Device")) {
     const auto &libraryList = appContext()->anari.libraryList();
-    for (auto &libName : libraryList) {
+    for (const auto &libName : libraryList) {
       const bool isThisLibrary = m_libName == libName;
       if (ImGui::RadioButton(libName.c_str(), isThisLibrary))
         setLibrary(libName);
