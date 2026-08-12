@@ -28,6 +28,16 @@
 
 namespace tsd::ui::imgui {
 
+std::string defaultLibraryName(const tsd::app::ANARIDeviceManager &adm)
+{
+  for (const auto &libName : adm.libraryList()) {
+    if (adm.isLoadableLibrary(libName))
+      return libName;
+  }
+
+  return {};
+}
+
 namespace {
 
 bool deviceSupportsExtension(anari::Device d, const char *extension)
@@ -47,16 +57,6 @@ bool deviceSupportsExtension(anari::Device d, const char *extension)
   }
 
   return false;
-}
-
-std::string defaultLibraryName(const tsd::app::ANARIDeviceManager &adm)
-{
-  for (const auto &libName : adm.libraryList()) {
-    if (adm.isLoadableLibrary(libName))
-      return libName;
-  }
-
-  return {};
 }
 
 } // namespace
@@ -285,7 +285,7 @@ void Viewport::setLibraryToDefault()
     return;
 
   setLibrary(m_app->commandLineOptions()->useDefaultRenderer
-          ? appContext()->anari.libraryList()[0]
+          ? defaultLibraryName(appContext()->anari)
           : "");
 }
 
