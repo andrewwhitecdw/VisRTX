@@ -26,7 +26,6 @@
 #include <anari/frontend/anari_enums.h>
 // std
 #include <functional>
-#include <limits>
 #include <optional>
 #include <string>
 
