@@ -913,6 +913,14 @@ void Viewport::ui_menubar_Device()
     ImGui::EndMenu();
   }
 }
+namespace detail {
+
+int clampAOVIndex(int value, int max)
+{
+  return value >= 0 && value < max ? value : 0;
+}
+
+} // namespace detail
 
 void Viewport::ui_menubar_Viewport()
 {
@@ -988,7 +996,9 @@ void Viewport::ui_menubar_Viewport()
           "primitive ID",
           "instance ID"};
       const int primitiveIdAOV = int(tsd::rendering::AOVType::PRIMITIVE_ID);
-      if (ImGui::BeginCombo("AOV", aovItems[int(m_visualizeAOV)])) {
+      const int aovIndex =
+          detail::clampAOVIndex(int(m_visualizeAOV), IM_ARRAYSIZE(aovItems));
+      if (ImGui::BeginCombo("AOV", aovItems[aovIndex])) {
         for (int i = 0; i < IM_ARRAYSIZE(aovItems); ++i) {
           const bool isSelected = i == int(m_visualizeAOV);
           const bool supported =
