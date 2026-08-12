@@ -440,8 +440,8 @@ void Viewport::imagePipeline_populate(tsd::rendering::ImagePipeline &p)
     auto l = linalg::clamp(m_pickCoord,
         tsd::math::int2(0, 0),
         tsd::math::int2(width - 1, height - 1));
-    l.x = width - l.x;
-    l.y = height - l.y;
+    l.x = width - 1 - l.x;
+    l.y = height - 1 - l.y;
     const auto i = l.y * width + l.x;
 
     m_pickedDepth = b.depth ? b.depth[i] : 1e30f;
