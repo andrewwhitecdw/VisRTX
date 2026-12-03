@@ -15,6 +15,7 @@
 // tsd_rendering
 #include "tsd/rendering/view/ManipulatorToTSD.hpp"
 // std
+#include <algorithm>
 #include <chrono>
 #include <cstring>
 #include <filesystem>
