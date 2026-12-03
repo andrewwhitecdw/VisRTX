@@ -688,7 +688,7 @@ void Viewport::pick(tsd::math::int2 l, bool selectObject)
   m_pickPass->setEnabled(true);
   m_anariPass->setEnableIDs(true);
 
-  // Render synchronous frame to ensure pick pass has available AOVs available
+  // Render synchronous frame to ensure pick pass has available AOVs
   m_anariPass->setRunAsync(false);
   BaseViewport::imagePipeline_render();
   m_anariPass->setRunAsync(true);
